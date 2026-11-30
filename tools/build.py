@@ -33,6 +33,16 @@ REVIEWS = [  # 당근 비즈프로필 '동네 주민 후기' 원문 그대로 (�
 # 대표 소개 (사장님 확인 후 넣기). name이 비어 있으면 구역이 표시되지 않음. photo는 저장소 안 경로 (예: 'photos/owner.jpg')
 OWNER = {'name': '', 'role': '대표', 'photo': '', 'intro': ''}
 
+# ---------- 가격 안내 (사장님이 보내준 가격, 2026-11-25)
+PRICES = [
+    ('주방', [('식기세척기 설치', '하부장 빼고 설치', '20~30만원'), ('싱크대 하부장 제작', '', '35~45만원')]),
+    ('세탁실', [('건조기 랙 설치', '', '26~30만원'), ('상부장 철거', '', '15~20만원')]),
+    ('욕실', [('욕조 코팅', '', '38~45만원'), ('세면대 코팅', '', '28~30만원'), ('장애인 안전손잡이 설치', '1개 추가마다 8만원', '25만원부터')]),
+    ('복원·보수', [('크랙 복원', '', '20~65만원'), ('문짝 필름 보수', '', '20~30만원'), ('인조대리석 연마 광택', '', '30~80만원'), ('타일 보수', '1장 추가마다 8만원', '20만원부터')]),
+    ('도배', [('도배', '소폭합지 · 광폭합지 · 실크 · 1평 기준', '9~18만원')]),
+    ('바닥', [('마루', '1평 기준', '11~15만원'), ('장판', '', '상담 문의')]),
+    ('전체 인테리어', [('전체 인테리어', '', '별도 문의')]),
+]
 PHOTO_GUIDE = '전체 사진 1장 + 문제 부위 사진 1장을 보내주시면 확인 후 상담해 드립니다.'
 PHOTO_NOTE = '단, 사진만으로 견적이 어려운 작업은 현장 확인이 필요할 수 있습니다.'
 SMS_BODY = '[굿초이스 견적 문의]\n작업 종류: \n지역(동까지): \n※ 전체 사진 1장 + 문제 부위 사진 1장 첨부'
@@ -467,7 +477,7 @@ def footer():
       <p>집수리 &amp; 리폼 전문 · 설치부터 철거·복원까지<br>전화·문자 <a class="ftel" href="tel:{TELN}" data-track="call">{TEL}</a> · <a href="{TALK}" target="_blank" rel="noopener">네이버 톡톡</a><br>서울 · 경기 · 인천 출장 시공<br>© 2026 굿초이스 집수리</p>
     </div>
     <div><h2 class="fh">서비스</h2><nav>{svc}</nav></div>
-    <div><h2 class="fh">안내</h2><nav><a href="/cases/">시공사례</a><a href="/process/">진행 방법</a><a href="/area/">출장 지역</a><a href="/k/">지역별 안내</a><a href="/contact/">견적 문의</a><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a></nav></div>
+    <div><h2 class="fh">안내</h2><nav><a href="/cases/">시공사례</a><a href="/process/">진행 방법</a><a href="/area/">출장 지역</a><a href="/contact/">견적 문의</a><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a></nav></div>
   </div>
   {foot_area_html()}
 </footer>
@@ -569,6 +579,73 @@ body = phero('photos/c/224425527882/after.jpg', crumb, '굿초이스 집수리 �
 body += '<section><div class="wrap"><div class="services" style="margin-top:0">' + ''.join(svc_card(s) for s in SERVICES) + '</div><div style="margin-top:56px">' + cta_band('목록에 없는 작업도 문의해 주세요') + '</div></div></section>'
 write('/service/', head('서비스 안내 | 식기세척기·건조기·샤워부스·원상복구 - 굿초이스 집수리', '굿초이스 집수리 서비스: 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거와 욕실 복원, 정수기 철거와 싱크대 상판 복원, 문 방향 변경과 가구 리폼, 주방·욕실 생활 수리.', '/service/', extra=ld) + header('service') + body + footer())
 
+# ---------- 서비스별 '한눈에 보기' + 자주 묻는 질문 (AI 검색이 그대로 인용하기 좋은 짧은 답)
+# 가격은 PRICES(사장님이 준 가격)에 있는 것만 연결. 없으면 '사진 확인 후 견적'으로만 답함.
+SVC_PRICE = {
+    'dishwasher': ['식기세척기 설치', '싱크대 하부장 제작'],
+    'dryer': ['건조기 랙 설치', '상부장 철거'],
+    'shower-booth': [],
+    'water-purifier-restore': ['크랙 복원', '인조대리석 연마 광택'],
+    'door-furniture': ['문짝 필름 보수'],
+    'home-repair': ['장애인 안전손잡이 설치', '세면대 코팅', '욕조 코팅', '타일 보수'],
+}
+_PR = {n: (d, v) for _, rows in PRICES for n, d, v in rows}
+AREA_TXT = '서울·경기·인천으로 출장 시공하며, 블로그에 적어 둔 주요 출장 지역은 ' + ' / '.join('%s %s' % (g, ', '.join(xs)) if g != '그 외' else ', '.join(xs) for g, xs in AREA_LIST) + '입니다.'
+CONTACT_TXT = '전화 또는 문자 %s로 연락주세요. 문자로 %s' % (TEL, PHOTO_GUIDE)
+AREA_LD = [{"@type": "AdministrativeArea", "name": n} for n in ('서울특별시', '경기도', '인천광역시')] + [{"@type": "City", "name": ('인천광역시 ' + x[3:]) if x.startswith('인천 ') else x} for g, xs in AREA_LIST for x in xs if g == '그 외' or g == '경기']
+
+
+def price_offer(n):
+    """PRICES의 '20~30만원' / '25만원부터' 를 schema.org Offer로."""
+    d, v = _PR[n]
+    m = re.match(r'(\d+)(?:~(\d+))?만원', v)
+    o = {"@type": "Offer", "name": n + (' (%s)' % d if d else ''), "priceCurrency": "KRW"}
+    if m:
+        ps = {"@type": "PriceSpecification", "priceCurrency": "KRW", "minPrice": int(m.group(1)) * 10000}
+        if m.group(2): ps["maxPrice"] = int(m.group(2)) * 10000
+        o["priceSpecification"] = ps
+    return o
+
+
+lb_ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "굿초이스 집수리", "alternateName": ["굿초이스집수리", "굿초이스"],
+         "description": "서울·경기·인천 출장 집수리. 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거와 욕실 복원, 정수기 철거 및 싱크대 상판 복원, 문 방향 변경, 가구 리폼, 주방·욕실 생활 수리. 전화·문자로 사진을 보내면 확인 후 상담합니다.",
+         "telephone": "+82-10-5809-9275", "url": SITE + "/", "logo": SITE + "/apple-touch-icon.png", "image": SITE + "/photos/c/224425527882/after.jpg",
+         "priceRange": "기본 설치 15만원부터", "currenciesAccepted": "KRW", "areaServed": AREA_LD, "sameAs": [BLOG, TALK],
+         "contactPoint": [{"@type": "ContactPoint", "telephone": "+82-10-5809-9275", "contactType": "customer service", "areaServed": "KR", "availableLanguage": "Korean", "description": "전화 또는 문자(MMS)로 전체 사진 1장 + 문제 부위 사진 1장을 보내면 확인 후 상담"}],
+         "knowsAbout": [s['name'] for s in SERVICES],
+         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s['name'], "url": SITE + "/service/%s/" % s['slug']}} for s in SERVICES],
+         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "굿초이스 집수리 가격 안내", "itemListElement": [price_offer(n) for _, rows in PRICES for n, d, v in rows]}}
+LB_LD = '<script type="application/ld+json">%s</script>\n' % json.dumps(lb_ld, ensure_ascii=False)
+
+def svc_price_txt(s):
+    rows = [(n,) + _PR[n] for n in SVC_PRICE.get(s['slug'], []) if n in _PR]
+    if not rows: return ''
+    return ', '.join('%s %s%s' % (n, v, ' (%s)' % d if d else '') for n, d, v in rows)
+
+
+def svc_faq(s, regs):
+    pt = svc_price_txt(s)
+    out = [('%s 비용은 얼마인가요?' % s['short'],
+            ('기준 가격은 %s입니다. 현장 상태와 자재에 따라 금액이 달라질 수 있어, 사진을 보내주시면 확인 후 정확한 견적을 안내해 드립니다.' % pt) if pt
+            else '현장마다 작업 범위가 달라 사진을 보고 견적을 안내해 드립니다. %s' % PHOTO_GUIDE),
+           ('%s 작업은 어디까지 해주나요?' % s['short'], '%s까지 진행합니다.' % ', '.join(s['items'])),
+           ('어느 지역까지 출장 오나요?', AREA_TXT + (' 이 분야는 실제로 %s 현장을 다녀왔습니다.' % ', '.join(regs[:8]) if regs else '')),
+           ('견적은 어떻게 받나요?', CONTACT_TXT + ' ' + PHOTO_NOTE)]
+    seen = {q for q, _ in out}
+    for c in s['cases']:  # 블로그 원문에 사장님이 적은 Q&A
+        for q, a in c['faq']:
+            if q not in seen and len(out) < 8:
+                seen.add(q); out.append((q, a))
+    return out
+
+
+def svc_summary(s, regs):
+    pt = svc_price_txt(s)
+    rows = [('하는 일', ', '.join(s['items'])), ('기준 가격', pt or '사진 확인 후 견적 안내'), ('출장 지역', '서울·경기·인천' + (' (다녀온 곳: %s)' % ', '.join(regs[:8]) if regs else '')),
+            ('상담 방법', '전화·문자 %s · 전체 사진 1장 + 문제 부위 사진 1장' % TEL), ('공개 시공사례', '%d건' % len(s['cases']))]
+    return '<div class="block"><h2>한눈에 보기</h2><table class="info">%s</table></div>' % ''.join('<tr><th>%s</th><td>%s</td></tr>' % (E(k), E(v)) for k, v in rows)
+
+
 # ---------- service detail
 for s in SERVICES:
     cs = s['cases']
@@ -594,15 +671,21 @@ for s in SERVICES:
     cards = '<div class="block"><h2>%s 시공사례 %d건</h2><div class="cgrid3" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">%s</div></div>' % (E(s['short']), len(cs), ''.join(case_card(c) for c in cs))
     regs = sorted({place(c) for c in cs})
     regp = '<p class="muted">다녀온 지역: %s</p>' % E(' · '.join(regs)) if regs else ''
+    sfaq = svc_faq(s, regs)
+    faqh = '<div class="block"><h2>%s 자주 묻는 질문</h2>%s</div>' % (E(s['short']), ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), E(a)) for q, a in sfaq))
     body += (f'<section style="padding-top:56px"><div class="wrap detail"><div>'
+             f'{svc_summary(s, regs)}'
              f'<div class="block"><h2>작업 항목</h2><div class="scope">{items}</div></div>'
              f'<div class="block"><h2>이럴 때 맡겨주세요</h2><ul class="checks">{who}</ul></div>'
-             f'{photos}{steps}{cards}{regp}'
+             f'{photos}{steps}{cards}{regp}{faqh}'
              f'</div>{aside(s["short"] + " 견적 받기")}</div></section>')
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'], "description": s['desc'],
-              "provider": {"@type": "HomeAndConstructionBusiness", "name": "굿초이스 집수리", "telephone": "+82-10-5809-9275", "url": SITE + "/"},
-              "areaServed": ["서울", "경기", "인천"]}
+              "provider": {"@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "굿초이스 집수리", "telephone": "+82-10-5809-9275", "url": SITE + "/"},
+              "areaServed": AREA_LD, "url": SITE + "/service/%s/" % s['slug']}
+    offers = [price_offer(n) for n in SVC_PRICE.get(s['slug'], []) if n in _PR]
+    if offers: svc_ld["offers"] = offers
     ld += '<script type="application/ld+json">%s</script>\n' % json.dumps(svc_ld, ensure_ascii=False)
+    ld += '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in sfaq]}, ensure_ascii=False)
     write('/service/%s/' % s['slug'], head(s['title'] + ' - 굿초이스 집수리', s['desc'], '/service/%s/' % s['slug'], s['img'], ld) + header('service') + body + footer())
 
 # ---------- case list
@@ -807,7 +890,7 @@ body += f'''<section style="padding-top:48px"><div class="wrap ctgrid">
   <p class="privacy">개인정보 안내: 이 홈페이지는 입력하신 내용을 서버에 저장하지 않습니다. 내용은 고객님 휴대폰의 문자 앱으로만 전달되며, 받은 문자는 상담과 시공 일정 안내에만 사용하고 상담이 끝나면 삭제합니다.</p>
 </form>
 </div></section>'''
-write('/contact/', head('견적 문의 | 전체 사진 1장 + 문제 부위 사진 1장 - 굿초이스 집수리', '굿초이스 집수리 견적 문의 010-5809-9275. ' + PHOTO_GUIDE + ' ' + PHOTO_NOTE, '/contact/', extra=ld) + header('contact') + body + footer())
+write('/contact/', head('견적 문의 | 전체 사진 1장 + 문제 부위 사진 1장 - 굿초이스 집수리', '굿초이스 집수리 견적 문의 010-5809-9275. ' + PHOTO_GUIDE + ' ' + PHOTO_NOTE, '/contact/', extra=ld + LB_LD) + header('contact') + body + footer())
 
 # ---------- home
 H = LEGACY_HTML
@@ -934,16 +1017,6 @@ def _hxs_set(dup):
         out += f'<a href="/cases/{i}/"{tab}><img src="/photos/c/{i}/after_s.jpg" alt="{alt}" width="320" height="320"{attr}></a>'
     return out
 HX_STRIP = f'<div class="hx-track">{_hxs_set(False)}<span class="hx-dup" aria-hidden="true">{_hxs_set(True)}</span></div>'
-# ---------- 가격 안내 (사장님이 보내준 가격, 2026-11-25)
-PRICES = [
-    ('주방', [('식기세척기 설치', '하부장 빼고 설치', '20~30만원'), ('싱크대 하부장 제작', '', '35~45만원')]),
-    ('세탁실', [('건조기 랙 설치', '', '26~30만원'), ('상부장 철거', '', '15~20만원')]),
-    ('욕실', [('욕조 코팅', '', '38~45만원'), ('세면대 코팅', '', '28~30만원'), ('장애인 안전손잡이 설치', '1개 추가마다 8만원', '25만원부터')]),
-    ('복원·보수', [('크랙 복원', '', '20~65만원'), ('문짝 필름 보수', '', '20~30만원'), ('인조대리석 연마 광택', '', '30~80만원'), ('타일 보수', '1장 추가마다 8만원', '20만원부터')]),
-    ('도배', [('도배', '소폭합지 · 광폭합지 · 실크 · 1평 기준', '9~18만원')]),
-    ('바닥', [('마루', '1평 기준', '11~15만원'), ('장판', '', '상담 문의')]),
-    ('전체 인테리어', [('전체 인테리어', '', '별도 문의')]),
-]
 def price_html():
     grp = ''
     for g, rows in PRICES:
@@ -995,11 +1068,8 @@ hero = f'''<section class="hx">
   </div>
 </section>
 ''' + hba_html() + reviews_html() + price_html() + owner_html()
-lb_ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "굿초이스 집수리", "description": "빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거, 정수기 철거 및 싱크대 상판 복원, 문 방향 변경, 가구 리폼 전문.",
-         "telephone": "+82-10-5809-9275", "url": SITE + "/", "image": SITE + "/photos/c/224425527882/after.jpg", "areaServed": ["서울", "경기", "인천"], "sameAs": [BLOG],
-         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s['name'], "url": SITE + "/service/%s/" % s['slug']}} for s in SERVICES]}
-extra = '<script type="application/ld+json">%s</script>\n' % json.dumps(lb_ld, ensure_ascii=False)
-write('/index.html', head('굿초이스 집수리 | 식기세척기·건조기 설치, 샤워부스 철거, 원상복구', '굿초이스 집수리: 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거, 정수기 철거와 싱크대 상판 복원, 문 방향 변경, 가구 리폼. 서울·경기·인천 출장, 사진으로 먼저 상담합니다. 010-5809-9275', '/', extra=extra) + header('') + hero + home + footer())
+extra = LB_LD
+write('/index.html', head('굿초이스 집수리 | 식기세척기·건조기 설치, 샤워부스 철거, 원상복구', '굿초이스 집수리: 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거, 정수기 철거와 싱크대 상판 복원, 문 방향 변경, 가구 리폼. 서울·경기·인천 출장, 사진으로 먼저 상담합니다. 010-5809-9275', '/', extra=LB_LD) + header('') + hero + home + footer())
 
 # ---------- 지역 × 작업 검색어 페이지 (/k/), tools/kw_published.json 기준
 exec(open(os.path.join(ROOT, 'tools/kw_pages.py'), encoding='utf-8').read())
@@ -1009,17 +1079,38 @@ write('/404.html', head('페이지를 찾을 수 없습니다 - 굿초이스 집
 URLS.remove('/404.html')
 
 # ---------- robots / sitemap
-open(os.path.join(ROOT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: %s/sitemap.xml\n' % SITE)
+# 검색엔진 + AI 검색 크롤러(네이버 Yeti, 구글, 빙, ChatGPT, Claude, Perplexity 등)를 명시적으로 허용
+AI_BOTS = ['Yeti', 'Googlebot', 'Google-Extended', 'Bingbot', 'Daumoa', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Applebot', 'Applebot-Extended', 'CCBot']
+robots = ''.join('User-agent: %s\n' % b for b in AI_BOTS) + 'Allow: /\nDisallow: /tools/\n\nUser-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: %s/sitemap.xml\n' % SITE
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(robots)
+# llms.txt: AI가 업체 정보를 한 번에 읽을 수 있는 요약 (https://llmstxt.org)
+_llm = ['# 굿초이스 집수리', '',
+        '> 서울·경기·인천 출장 집수리 업체. 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거와 욕실 복원, 정수기 철거 및 싱크대 상판 복원, 문 방향 변경과 가구 리폼, 주방·욕실 생활 수리를 직접 시공합니다. 상담: 전화·문자 %s.' % TEL, '',
+        '## 연락처', '',
+        '- 전화·문자: %s (tel:%s)' % (TEL, TELN),
+        '- 견적 받는 법: %s %s' % (PHOTO_GUIDE, PHOTO_NOTE),
+        '- 네이버 톡톡: %s' % TALK,
+        '- 네이버 블로그(작업 일지): %s' % BLOG,
+        '- 홈페이지: %s/' % SITE,
+        '- 누적 시공 1,000건 이상, 홈페이지 공개 시공사례 %d건' % N, '',
+        '## 출장 지역', '', '- ' + AREA_TXT, '',
+        '## 서비스와 기준 가격', '']
+for s in SERVICES:
+    pt = svc_price_txt(s)
+    _llm.append('- [%s](%s/service/%s/): %s.%s' % (s['name'], SITE, s['slug'], ', '.join(s['items']), (' 기준 가격: %s.' % pt) if pt else ' 가격: 사진 확인 후 견적.'))
+_llm += ['', '전체 가격표(사장님 제공 기준가, 현장 상태·자재에 따라 달라질 수 있음): 기본 설치 15만원부터. ' + '; '.join('%s %s%s' % (n, v, ' (%s)' % d if d else '') for _, rows in PRICES for n, d, v in rows) + '.', '',
+         '## 시공사례 (지역 · 작업)', '']
+for c in sorted(CASES, key=lambda c: c['date'], reverse=True):
+    _llm.append('- [%s](%s/cases/%s/): %s' % (seo_title(c), SITE, c['id'], (c['problem'] or c['sum'])[:120].replace('\n', ' ')))
+_llm += ['', '## 안내 페이지', '', '- [진행 방법과 자주 묻는 질문](%s/process/)' % SITE, '- [견적 문의](%s/contact/)' % SITE, '- [출장 지역](%s/area/)' % SITE, '']
+open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(_llm))
 today = datetime.date.today().isoformat()
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in URLS:
+    if u.startswith('/k/'): continue  # 검색어 페이지(/k/)는 noindex — 사이트맵에서 제외
     lm = today
     m = re.match(r'/cases/(\d+)/', u)
     if m: lm = CBY[m.group(1)]['date']
-    m = re.match(r'/k/([a-z0-9-]+)/', u)
-    if m:
-        for (_t, _r), _dd in KDATE.items():
-            if kurl(_t, _r) == u: lm = _dd
     sm += '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, lm)
 sm += '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
@@ -1028,9 +1119,6 @@ rss = ['<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><tit
 for c in sorted(CASES, key=lambda c: c['date'], reverse=True):
     dt = datetime.datetime.strptime(c['date'], '%Y-%m-%d').replace(hour=9, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
     rss.append('<item><title>%s</title><link>%s/cases/%s/</link><guid>%s/cases/%s/</guid><pubDate>%s</pubDate><description>%s</description></item>' % (E(seo_title(c)), SITE, c['id'], SITE, c['id'], format_datetime(dt), E(c['problem'] or c['sum'])))
-for _d, _t, _r in sorted(KPAGES, reverse=True)[:100]:  # 최근 공개된 지역별 안내 페이지
-    dt = datetime.datetime.strptime(_d, '%Y-%m-%d').replace(hour=8, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
-    rss.append('<item><title>%s</title><link>%s%s</link><guid>%s%s</guid><pubDate>%s</pubDate><description>%s</description></item>' % (E(ktitle(_t, _r)), SITE, kurl(_t, _r), SITE, kurl(_t, _r), format_datetime(dt), E(KT[_t]['lead'].format(R=KR[_r][1], RF=KR[_r][2]))))
 rss.append('</channel></rss>\n')
 open(os.path.join(ROOT, 'rss.xml'), 'w').write(''.join(rss))
 # ---------- webp 변환 + CSS 압축

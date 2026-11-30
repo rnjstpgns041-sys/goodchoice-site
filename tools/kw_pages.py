@@ -90,7 +90,8 @@ for _d, t, r in KPAGES:
              f'{aside(h1 + " 견적 받기")}</div></section>')
     pdesc = lead[:150].rstrip() + ('…' if len(lead) > 150 else '')
     ttl = '%s | %s 출장 · 사진 견적 - 굿초이스 집수리' % (h1, full)
-    write(kurl(t, r), head(ttl, pdesc, kurl(t, r), img, ld) + header('') + body + footer())
+    # 2026-11-30: 지역명만 다른 비슷한 페이지가 많아 네이버가 '찍어낸 문서'로 볼 수 있어 검색 제외(noindex) + 사이트맵·RSS 제외
+    write(kurl(t, r), head(ttl, pdesc, kurl(t, r), img, ld).replace('index,follow', 'noindex,follow') + header('') + body + footer())
 
 # ---------- /k/ 모음 페이지
 if KPAGES:
@@ -102,4 +103,4 @@ if KPAGES:
         if not rs: continue
         sec += '<div class="block"><h2>%s</h2><div class="ctas">%s</div></div>' % (E(T['kw']), ''.join('<a class="btn btn-line" href="%s">%s</a>' % (kurl(T['slug'], x[0]), E(ktitle(T['slug'], x[0]))) for x in rs))
     body += '<section style="padding-top:48px"><div class="wrap">%s<div style="margin-top:56px">%s</div></div></section>' % (sec, cta_band())
-    write('/k/', head('지역별 집수리 안내 | 동네별 작업·가격·시공사례 - 굿초이스 집수리', '서울·경기·인천 지역별로 식기세척기 설치, 건조기 직렬설치, 샤워부스 철거, 욕조 코팅, 도배 등 많이 찾는 작업의 가격과 진행 방법, 실제 시공사례를 정리했습니다.', '/k/', extra=ld) + header('') + body + footer())
+    write('/k/', head('지역별 집수리 안내 | 동네별 작업·가격·시공사례 - 굿초이스 집수리', '서울·경기·인천 지역별로 식기세척기 설치, 건조기 직렬설치, 샤워부스 철거, 욕조 코팅, 도배 등 많이 찾는 작업의 가격과 진행 방법, 실제 시공사례를 정리했습니다.', '/k/', extra=ld).replace('index,follow', 'noindex,follow') + header('') + body + footer())
