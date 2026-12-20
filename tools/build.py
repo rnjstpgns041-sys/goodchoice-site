@@ -18,7 +18,8 @@ BLOG = 'https://blog.naver.com/las8015'
 
 # ---- 사장님 계정이 필요한 값 (받으면 여기에 넣고 다시 빌드) ----
 NAVER_SITE_VERIFICATION = '20955a9d6047bec65633ecb6a04f4e3c730c7475'
-GOOGLE_SITE_VERIFICATION = ''  # 구글 서치콘솔 (선택)
+GOOGLE_SITE_VERIFICATION = ''  # 구글 서치콘솔 (선택) — 2026-12-20 HTML 파일(google4c3aa4937b35ee1b.html)로 확인함, 파일 지우지 말 것
+BING_SITE_VERIFICATION = 'F1B4A57C38B79A0464BD44023C32D6B6'  # 빙 웹마스터 (msvalidate.01)
 NAVER_ANALYTICS_ID = ''        # 네이버 애널리틱스 사이트 ID (예: 'a1b2c3d4e5f6')
 GA4_ID = ''                    # 구글 애널리틱스 측정 ID (예: 'G-XXXXXXX')
 # 실제 고객 후기만 넣기 (네이버 플레이스·숨고·문자 캡처 등 출처가 있는 것). 비어 있으면 후기 구역은 표시되지 않음.
@@ -379,6 +380,7 @@ def head(title, desc, path, img=None, extra=''):
     v = ''
     if NAVER_SITE_VERIFICATION: v += '<meta name="naver-site-verification" content="%s">\n' % E(NAVER_SITE_VERIFICATION)
     if GOOGLE_SITE_VERIFICATION: v += '<meta name="google-site-verification" content="%s">\n' % E(GOOGLE_SITE_VERIFICATION)
+    if BING_SITE_VERIFICATION: v += '<meta name="msvalidate.01" content="%s">\n' % E(BING_SITE_VERIFICATION)
     an = ''
     if GA4_ID:
         an += '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","%s");</script>\n' % (GA4_ID, GA4_ID)
