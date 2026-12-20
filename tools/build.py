@@ -121,7 +121,7 @@ def classify(h):
     if '느낀' in h: return 'feel'
     if re.search(r'결과|변화', h): return 'result'
     if re.search(r'전 상황|전 상태|현장 점검|현장 확인|전 확인|시공 전|설치 전|철거 전|교체 전', h): return 'pre'
-    if re.search(r'작동 확인|물을 뿌려|최종 점검|점검 및|마감|마무리|테스트|후 확인|완료', h): return 'check'
+    if re.search(r'작동 확인|물을 뿌려|최종 점검|점검 및|마감(?!재)|마무리|테스트|후 확인|완료', h): return 'check'
     return 'step'
 
 
