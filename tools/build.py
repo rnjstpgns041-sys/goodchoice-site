@@ -65,28 +65,28 @@ LEGACY_HTML = open(os.path.join(ROOT, 'tools/legacy_index.html')).read()
 # ------------------------------------------------------------------ services
 SERVICES = [
     dict(slug='dishwasher', old='dish', icon='dish', name='빌트인 식기세척기 설치 및 철거', short='식기세척기',
-         title='빌트인 식기세척기 설치·철거 | 하부장 철거, 급수·배수 연결',
-         desc='빌트인 식기세척기 신규 설치와 철거, 싱크대 하부장 철거로 공간 확보, 급수·배수 연결, 이사 시 이전 설치와 원상복구까지 굿초이스 집수리가 직접 시공합니다.',
+         title='식기세척기 설치·철거 | 빌트인 하부장 철거, 급수·배수 연결, 설치 비용', faq_kw='식기세척기 설치',
+         desc='식기세척기 설치 비용이 궁금하시면 사진으로 먼저 확인해 드립니다. 빌트인 식기세척기 신규 설치와 식기세척기 철거, 싱크대 하부장 철거로 공간 확보, 급수·배수 연결, 이사 시 이전 설치와 원상복구까지 굿초이스 집수리가 직접 시공합니다.',
          items=['식기세척기 신규 설치', '기존 식기세척기 철거', '싱크대 하부장 철거 및 공간 확보', '급수 및 배수 연결', '이전 설치 및 원상복구']),
     dict(slug='dryer', old='laundry', icon='dryer', name='건조기 직렬 설치', short='건조기 직렬',
-         title='건조기 직렬 설치 | 세탁기 위 건조기, 맞춤 선반 시공',
-         desc='세탁기·건조기 직렬 설치, 직렬 키트가 맞지 않을 때 맞춤형 선반 설치, 건조기 이전 설치와 좁은 세탁실 구조 변경까지 현장에 맞춰 시공합니다.',
+         title='건조기 직렬설치 | 세탁기 위 건조기, 직렬 키트·맞춤 선반(랙) 시공', faq_kw='건조기 직렬설치',
+         desc='건조기 직렬설치(세탁기 위 건조기 올리기), 직렬 키트가 맞지 않을 때 맞춤형 선반 설치, 건조기 이전 설치와 좁은 세탁실 구조 변경까지 현장에 맞춰 시공합니다.',
          items=['세탁기·건조기 직렬 설치', '맞춤형 선반 설치', '건조기 이전 설치', '설치 공간 구조 변경']),
     dict(slug='shower-booth', old='bath', icon='shower', name='샤워부스 철거 및 욕실 복원', short='샤워부스',
-         title='샤워부스 철거·물막이 설치 | 욕실 벽면·바닥 복원',
+         title='샤워부스 철거·물막이 설치 | 욕실 타일 보수, 벽면·바닥 복원', faq_kw='샤워부스 철거',
          desc='샤워부스 철거와 유리·프레임 제거, 물이 넘칠 때 물막이(쫄대) 설치, 철거 후 남은 욕실 벽면과 바닥 흔적 복원까지 굿초이스 집수리 시공사례로 확인하세요.',
          items=['샤워부스 철거', '유리 및 프레임 제거', '물막이 설치', '욕실 벽면 및 바닥 복원']),
     dict(slug='water-purifier-restore', old='restore', icon='restore', name='정수기 철거 및 싱크대 상판 복원', short='정수기·상판 복원',
-         title='정수기 철거·싱크대 상판 타공 복원 | 이사 전 원상복구',
-         desc='이사 전 정수기 철거, 싱크대 상판 타공 구멍 복원, 인조대리석 상판 보수, 수전·배관 정리 등 퇴거 전 원상복구 작업을 실제 사례와 함께 안내합니다.',
+         title='정수기 철거·싱크대 상판 수리 | 타공 구멍 복원, 이사 전 원상복구',
+         desc='이사 전 정수기 철거, 싱크대 상판 수리(타공 구멍 복원·크랙 복원), 인조대리석 상판 보수, 수전·배관 정리 등 퇴거 전 원상복구 작업을 실제 사례와 함께 안내합니다.',
          items=['정수기 철거', '싱크대 타공 구멍 복원', '인조대리석 상판 보수', '수전 및 배관 정리']),
     dict(slug='door-furniture', old='furniture', icon='door', name='문 방향 변경 및 가구 리폼', short='문·가구 리폼',
-         title='문 방향 변경·가구 리폼 | 방문 개폐 방향, 붙박이장 문짝 수리',
-         desc='방문 개폐 방향 변경, 문짝·경첩 교체, 붙박이장 문짝 수리, 장롱·하부장 문짝 제작과 가구 리폼까지 현장에서 직접 가공해 맞춰 드립니다.',
+         title='문 방향 변경·붙박이장 문짝 교체 | 방문 필름, 경첩 교체, 가구 리폼',
+         desc='방문 개폐 방향 변경, 문짝·경첩 교체, 붙박이장 문짝 교체·수리, 방문 필름 보수, 장롱·하부장 문짝 제작과 가구 리폼까지 현장에서 직접 가공해 맞춰 드립니다.',
          items=['방문 개폐 방향 변경', '문짝 및 경첩 교체', '붙박이장 문짝 수리', '가구 리폼 및 부속 교체']),
     dict(slug='home-repair', old='kitchen', icon='sink', name='주방·욕실 생활 수리', short='생활 수리',
-         title='주방·욕실 생활 수리 | 세면대 배수, 디스펜서, 안전손잡이',
-         desc='세면대 배수 팝업·트랩 교체, 싱크대 세제 디스펜서 교체, 안전손잡이 설치, 콘센트 교체, 빌트인 냉장고 철거처럼 생활 속 작은 수리를 굿초이스 집수리가 해결합니다.',
+         title='집수리·생활 수리 | 세면대 배수관 교체, 안전손잡이 설치, 콘센트 교체, 욕조 코팅',
+         desc='세면대 배수관(팝업·트랩) 교체, 싱크대 세제 디스펜서 교체, 안전손잡이 설치, 콘센트 교체, 욕조·세면대 코팅, 욕실 타일 보수, 빌트인 냉장고 철거처럼 생활 속 작은 수리를 굿초이스 집수리가 해결합니다.',
          items=['세면대 배수 팝업·트랩 교체', '싱크대 세제 디스펜서 교체', '주방·욕실 안전손잡이 설치', '파손 콘센트 교체', '빌트인 냉장고 철거', '그 밖의 생활 수리']),
 ]
 SBY = {s['slug']: s for s in SERVICES}
@@ -627,7 +627,7 @@ def svc_price_txt(s):
 
 def svc_faq(s, regs):
     pt = svc_price_txt(s)
-    out = [('%s 비용은 얼마인가요?' % s['short'],
+    out = [('%s 비용은 얼마인가요?' % s.get('faq_kw', s['short']),
             ('기준 가격은 %s입니다. 현장 상태와 자재에 따라 금액이 달라질 수 있어, 사진을 보내주시면 확인 후 정확한 견적을 안내해 드립니다.' % pt) if pt
             else '현장마다 작업 범위가 달라 사진을 보고 견적을 안내해 드립니다. %s' % PHOTO_GUIDE),
            ('%s 작업은 어디까지 해주나요?' % s['short'], '%s까지 진행합니다.' % ', '.join(s['items'])),
@@ -1071,7 +1071,7 @@ hero = f'''<section class="hx">
 </section>
 ''' + hba_html() + reviews_html() + price_html() + owner_html()
 extra = LB_LD
-write('/index.html', head('굿초이스 집수리 | 식기세척기·건조기 설치, 샤워부스 철거, 원상복구', '굿초이스 집수리: 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거, 정수기 철거와 싱크대 상판 복원, 문 방향 변경, 가구 리폼. 서울·경기·인천 출장, 사진으로 먼저 상담합니다. 010-5809-9275', '/', extra=LB_LD) + header('') + hero + home + footer())
+write('/index.html', head('굿초이스 집수리 | 서울·경기 출장 집수리, 식기세척기 설치, 건조기 직렬설치, 샤워부스 철거, 원상복구', '굿초이스 집수리: 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거, 정수기 철거와 싱크대 상판 복원, 문 방향 변경, 가구 리폼. 서울·경기·인천 출장, 사진으로 먼저 상담합니다. 010-5809-9275', '/', extra=LB_LD) + header('') + hero + home + footer())
 
 # ---------- 지역 × 작업 검색어 페이지 (/k/), tools/kw_published.json 기준
 exec(open(os.path.join(ROOT, 'tools/kw_pages.py'), encoding='utf-8').read())
@@ -1106,14 +1106,27 @@ for c in sorted(CASES, key=lambda c: c['date'], reverse=True):
     _llm.append('- [%s](%s/cases/%s/): %s' % (seo_title(c), SITE, c['id'], (c['problem'] or c['sum'])[:120].replace('\n', ' ')))
 _llm += ['', '## 안내 페이지', '', '- [진행 방법과 자주 묻는 질문](%s/process/)' % SITE, '- [견적 문의](%s/contact/)' % SITE, '- [출장 지역](%s/area/)' % SITE, '']
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(_llm))
-today = datetime.date.today().isoformat()
+today = (datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))).date().isoformat()  # KST
+# lastmod = 페이지 내용이 실제로 바뀐 날만 갱신 (tools/lastmod.json 에 내용 해시 보관).
+# 구글은 이 lastmod 로 다시 수집할 페이지를 고르고, .github/workflows/indexnow.yml 은
+# lastmod 가 바뀐 주소만 네이버·빙(IndexNow)에 자동으로 보냅니다.
+import hashlib
+_LMF = os.path.join(ROOT, 'tools/lastmod.json')
+_lm = json.load(open(_LMF)) if os.path.exists(_LMF) else {}
+_lm_new = {}
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in URLS:
     if u.startswith('/k/'): continue  # 검색어 페이지(/k/)는 noindex — 사이트맵에서 제외
-    lm = today
+    fp = os.path.join(ROOT, u.lstrip('/'), 'index.html')
+    h = hashlib.sha1(re.sub(r'\?v=\d+', '', open(fp, encoding='utf-8').read()).encode()).hexdigest()[:16]
     m = re.match(r'/cases/(\d+)/', u)
-    if m: lm = CBY[m.group(1)]['date']
+    old = _lm.get(u)
+    if old and old[0] == h: lm = old[1]
+    elif not old and m: lm = CBY[m.group(1)]['date']
+    else: lm = today
+    _lm_new[u] = [h, lm]
     sm += '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, lm)
+json.dump(_lm_new, open(_LMF, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 sm += '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
 from email.utils import format_datetime

@@ -1,32 +1,64 @@
-# main 에 tools/indexnow-urls.txt 가 바뀌어 올라오면(매일 아침 새 검색어 페이지),
-# GitHub Pages 배포가 끝나길 기다렸다가 네이버·빙 IndexNow 로 새 주소를 보냅니다.
+# 자동 색인 요청 (네이버 서치어드바이저 + 빙 IndexNow)
+# main 에 sitemap.xml 이 바뀌어 올라오면, 직전 커밋과 비교해 lastmod 가 바뀌었거나 새로 생긴 주소만 골라
+# GitHub Pages 배포가 끝나길 기다렸다가 네이버·빙(IndexNow)에 보냅니다.
+# 구글은 IndexNow 를 쓰지 않고, 서치콘솔에 제출한 sitemap.xml 의 lastmod 를 보고 다시 수집합니다.
+# 수동 실행(workflow_dispatch)에서 all=true 면 사이트맵 전체 주소를 보냅니다.
 name: indexnow
 on:
   push:
     branches: [main]
-    paths: [tools/indexnow-urls.txt]
+    paths: [sitemap.xml]
   workflow_dispatch:
+    inputs:
+      all:
+        description: '사이트맵 전체 주소 보내기'
+        type: boolean
+        default: false
 jobs:
   submit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Pick changed URLs
+        env:
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          pat = re.compile(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>')
+          new = dict(pat.findall(open('sitemap.xml').read()))
+          old = {}
+          if os.environ.get('ALL') != 'true':
+              try:
+                  old = dict(pat.findall(subprocess.check_output(['git', 'show', 'HEAD^:sitemap.xml'], text=True)))
+              except subprocess.CalledProcessError:
+                  pass
+          urls = [u for u, lm in new.items() if old.get(u) != lm]
+          # 홈은 항상 맨 앞(배포 확인용)
+          urls = sorted(urls, key=lambda u: (u != 'https://las8015.com/', u))[:10000]
+          open('/tmp/urls.txt', 'w').write('\n'.join(urls) + ('\n' if urls else ''))
+          print('%d changed URLs' % len(urls)); print('\n'.join(urls))
+          PY
       - name: Wait for GitHub Pages deploy
         run: |
-          first=$(head -n1 tools/indexnow-urls.txt)
+          [ -s /tmp/urls.txt ] || { echo "nothing to submit"; exit 0; }
+          want=$(sha1sum < sitemap.xml)
           for i in $(seq 1 40); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$first")
-            echo "try $i: $first -> $code"
-            [ "$code" = "200" ] && exit 0
+            got=$(curl -s "https://las8015.com/sitemap.xml?t=$(date +%s)" | sha1sum)
+            echo "try $i: live sitemap $( [ "$got" = "$want" ] && echo updated || echo old )"
+            [ "$got" = "$want" ] && exit 0
             sleep 30
           done
-          echo "page still not live after 20 min"; exit 1
+          echo "site still not updated after 20 min"; exit 1
       - name: Submit to Naver and Bing (IndexNow)
         run: |
+          [ -s /tmp/urls.txt ] || exit 0
           python3 - <<'PY'
           import json, urllib.request
           KEY = '71686cc371f297ddacfe26c8bca6ccb2'
-          urls = [u.strip() for u in open('tools/indexnow-urls.txt') if u.strip()]
+          urls = [u.strip() for u in open('/tmp/urls.txt') if u.strip()]
           body = json.dumps({'host': 'las8015.com', 'key': KEY, 'keyLocation': 'https://las8015.com/%s.txt' % KEY, 'urlList': urls}).encode()
           bad = 0
           for ep in ['https://searchadvisor.naver.com/indexnow', 'https://api.indexnow.org/indexnow']:
