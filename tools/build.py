@@ -371,7 +371,7 @@ ARR = '<svg><use href="#arrow"/></svg>'
 CALL = '<a class="btn btn-accent" href="tel:%s" data-track="call"><svg><use href="#phone"/></svg>전화하기</a>' % TELN
 SMS = '<a class="btn btn-line" href="%s" data-sms data-track="sms"><svg><use href="#chat"/></svg>문자로 견적 받기</a>' % E(SMS_HREF)
 SMS_G = '<a class="btn btn-ghost" href="%s" data-sms data-track="sms"><svg><use href="#chat"/></svg>문자로 견적 받기</a>' % E(SMS_HREF)
-NAV = [('/service/', '서비스', 'service'), ('/cases/', '시공사례', 'cases'), ('/process/', '진행 방법', 'process'), ('/area/', '출장 지역', 'area'), ('/contact/', '견적 문의', 'contact')]
+NAV = [('/service/', '서비스', 'service'), ('/cases/', '시공사례', 'cases'), ('/guide/', '집수리 정보', 'guide'), ('/process/', '진행 방법', 'process'), ('/area/', '출장 지역', 'area'), ('/contact/', '견적 문의', 'contact')]
 
 
 def head(title, desc, path, img=None, extra=''):

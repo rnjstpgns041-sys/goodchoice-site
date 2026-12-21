@@ -7,7 +7,7 @@ import glob as _glob
 GDIR = os.path.join(ROOT, 'tools/guides')
 GUIDES = []
 for _fp in sorted(_glob.glob(os.path.join(GDIR, '*.json'))):
-    _day = os.path.basename(_fp)[:-5]
+    _day = os.path.basename(_fp)[:10]  # YYYY-MM-DD.json, YYYY-MM-DD-am.json, YYYY-MM-DD-pm.json
     for _g in json.load(open(_fp, encoding='utf-8')):
         _g.setdefault('date', _day)
         GUIDES.append(_g)
@@ -21,6 +21,12 @@ for _g in GUIDES:
     _seen.add(_g['slug'])
 GUIDES.sort(key=lambda g: (g['date'], g['slug']), reverse=True)
 GKIND = {'info': '집수리 정보', 'area': '지역 사례 모음'}
+# 카테고리 (cat 필드가 없으면 서비스로 정함)
+GCATS = ['주방', '욕실', '세탁실', '문·수납', '벽·바닥', '생활']
+_SVC_CAT = {'dishwasher': '주방', 'dryer': '세탁실', 'shower-booth': '욕실', 'water-purifier-restore': '주방', 'door-furniture': '문·수납', 'home-repair': '생활'}
+for _g in GUIDES:
+    _g.setdefault('cat', _SVC_CAT[_g['svc']])
+    assert _g['cat'] in GCATS, '없는 카테고리: ' + _g['cat']
 
 
 def gurl(g): return '/guide/%s/' % g['slug']
@@ -28,7 +34,8 @@ def gurl(g): return '/guide/%s/' % g['slug']
 
 def guide_card(g):
     s = SBY[g['svc']]
-    return (f'<a class="gcard" href="{gurl(g)}"><span class="cat">{E(GKIND[g["kind"]])} · {E(g.get("region") or s["short"])}</span>'
+    d = g['date'].split('-')
+    return (f'<a class="gcard" href="{gurl(g)}" data-cat="{E(g["cat"])}"><span class="cat">{E(g["cat"])}{(" · " + E(g["region"])) if g.get("region") else ""} · {int(d[0])}년 {int(d[1])}월 {int(d[2])}일</span>'
             f'<h3>{E(g["title"])}</h3><p>{E(g["desc"][:90])}{"…" if len(g["desc"]) > 90 else ""}</p><span class="go">읽어보기 {ARR}</span></a>')
 
 
@@ -44,9 +51,14 @@ for g in GUIDES:
     crumb, ld = crumbs([('집수리 정보', '/guide/'), (g['title'], None)])
     parts = []
     if g.get('summary'):
-        parts.append('<div class="block gsum"><h2>먼저 결론부터</h2><ul class="checks">%s</ul></div>' % ''.join('<li>%s</li>' % E(x) for x in g['summary']))
-    for sec in g['sections']:
-        h = '<div class="block prose"><h2>%s</h2>' % E(sec['h'])
+        parts.append('<div class="block gsum"><h2>한 줄로 정리하면</h2><ul class="checks">%s</ul></div>' % ''.join('<li>%s</li>' % E(x) for x in g['summary']))
+    if len(g['sections']) >= 3:
+        parts.append('<nav class="gtoc" aria-label="이 글의 순서"><b>이 글의 순서</b><ol>%s</ol></nav>' % ''.join('<li><a href="#s%d">%s</a></li>' % (i + 1, E(x['h'])) for i, x in enumerate(g['sections'])))
+    for si, sec in enumerate(g['sections']):
+        h = '<div class="block prose" id="s%d"><h2>%s</h2>' % (si + 1, E(sec['h']))
+        if sec.get('table'):
+            th = sec['table'][0]
+            h += '<table class="gtable"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (''.join('<th>%s</th>' % E(x) for x in th), ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % E(x) for x in r) for r in sec['table'][1:]))
         h += ''.join(_para(p) for p in sec.get('p', []))
         if sec.get('li'): h += '<ul class="plist">%s</ul>' % ''.join('<li>%s</li>' % E(x) for x in sec['li'])
         if sec.get('ol'): h += '<ol class="psteps">%s</ol>' % ''.join('<li>%s</li>' % E(x) for x in sec['ol'])
@@ -75,18 +87,17 @@ for g in GUIDES:
         "author": {"@type": "Organization", "name": "굿초이스 집수리", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "굿초이스 집수리"},
         "mainEntityOfPage": SITE + url, "about": s['name']}, ensure_ascii=False)
     lead = g.get('lead') or g['desc']
-    body = phero(img, crumb, E(g['title']), E(lead), '<p class="gmeta">%s · %s · 굿초이스 집수리</p>' % (E(GKIND[g['kind']]), E(g['date'])))
+    body = phero(img, crumb, E(g['title']), E(lead), '<p class="gmeta">%s · %s · 굿초이스 집수리</p>' % (E(g['cat']), E(g['date'])))
     body += ('<section style="padding-top:56px"><div class="wrap detail"><div>%s</div>%s</div></section>' % (''.join(parts), aside('%s 견적 받기' % s['short'], '<a class="btn btn-line" href="/service/%s/">%s 서비스 보기</a>' % (s['slug'], E(s['short'])))))
     desc = g['desc'][:150].rstrip() + ('…' if len(g['desc']) > 150 else '')
-    write(url, head(g.get('seo') or (g['title'] + ' - 굿초이스 집수리'), desc, url, img, ld) + header('') + body + footer())
+    write(url, head(g.get('seo') or (g['title'] + ' - 굿초이스 집수리'), desc, url, img, ld) + header('guide') + body + footer())
 
-# ---------- /guide/ 모음 페이지
+# ---------- /guide/ 모음 페이지 (카테고리 칩 + 최신순 목록)
 if GUIDES:
     crumb, ld = crumbs([('집수리 정보', None)])
-    body = phero('photos/c/224425527882/after.jpg', crumb, '집수리 정보', '식기세척기 설치, 건조기 직렬설치, 욕실·주방 수리, 이사 전 원상복구까지. 현장에서 직접 일하며 자주 받는 질문을 정리했어요.')
-    sec = ''
-    for s in SERVICES:
-        gs = [g for g in GUIDES if g['svc'] == s['slug']]
-        if gs: sec += '<div class="block"><h2>%s <small>%d편</small></h2><div class="ggrid">%s</div></div>' % (E(s['name']), len(gs), ''.join(guide_card(g) for g in gs))
-    body += '<section style="padding-top:48px"><div class="wrap">%s<div style="margin-top:56px">%s</div></div></section>' % (sec, cta_band())
-    write('/guide/', head('집수리 정보 | 식기세척기·건조기·욕실·원상복구 궁금한 점 정리 - 굿초이스 집수리', '식기세척기 설치 전 확인할 것, 건조기 직렬설치 방법, 세면대 배수 막힘, 욕조 코팅, 이사 전 원상복구까지 서울·경기 출장 집수리 굿초이스가 현장 경험으로 정리한 집수리 정보입니다.', '/guide/', extra=ld) + header('') + body + footer())
+    body = phero('photos/c/224425527882/after.jpg', crumb, '맡기기 전에 읽는 집수리 정보', '현장에서 직접 일하며 자주 받는 질문으로 써요. 어떤 고장인지, 고칠지 바꿀지, 무엇을 준비하면 되는지 정리했어요.', '<p class="gmeta">매일 아침·저녁 새 글 · 지금까지 %d편</p>' % len(GUIDES))
+    chips = '<div class="gchips" role="tablist"><button type="button" class="on" data-f="">전체 <small>%d</small></button>%s</div>' % (len(GUIDES), ''.join('<button type="button" data-f="%s">%s <small>%d</small></button>' % (E(c), E(c), n) for c in GCATS for n in [sum(1 for g in GUIDES if g['cat'] == c)] if n))
+    lst = '<div class="ggrid glist">%s</div>' % ''.join(guide_card(g) for g in GUIDES)
+    js = '<script>document.querySelectorAll(".gchips button").forEach(function(b){b.onclick=function(){var f=b.dataset.f;document.querySelectorAll(".gchips button").forEach(function(x){x.classList.toggle("on",x===b)});document.querySelectorAll(".glist .gcard").forEach(function(c){c.hidden=!!f&&c.dataset.cat!==f})}})</script>'
+    body += '<section style="padding-top:40px"><div class="wrap">%s%s<div style="margin-top:56px">%s</div></div></section>%s' % (chips, lst, cta_band(), js)
+    write('/guide/', head('집수리 정보 | 식기세척기·건조기·욕실·원상복구, 맡기기 전에 읽는 글 - 굿초이스 집수리', '식기세척기 설치 전 확인할 것, 건조기 직렬설치, 세면대 배수 막힘, 욕조 코팅, 이사 전 원상복구까지 서울·경기 출장 집수리 굿초이스가 현장 경험으로 정리한 집수리 정보입니다.', '/guide/', extra=ld) + header('guide') + body + footer())
