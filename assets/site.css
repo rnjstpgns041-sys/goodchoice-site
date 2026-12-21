@@ -1741,3 +1741,15 @@ footer .far nav a:hover{color:#fff!important}
 .gcard .go svg{width:14px;height:14px;stroke:currentColor}
 .gcard:hover{border-color:#D6D5D2}
 table.info.gprice th{width:150px}@media(max-width:700px){table.info.gprice tr{flex-direction:column;gap:4px}table.info.gprice th{width:auto}}
+.gtoc{margin:28px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;font-size:15px}
+.gtoc b{display:block;margin-bottom:6px}
+.gtoc ol{margin:0;padding-left:20px;line-height:1.9}
+.gtoc a{color:var(--ink)}
+.gtable{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px;background:var(--surface);border-radius:14px;overflow:hidden}
+.gtable th,.gtable td{border:1px solid #ECECE8;padding:10px 12px;text-align:left;vertical-align:top}
+.gtable th{background:#F6F6F4;font-weight:700}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.gchips button{font:inherit;font-size:14.5px;font-weight:700;border:1px solid #E2E1DE;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.gchips button small{color:var(--muted);font-weight:600;margin-left:2px}
+.gchips button.on{background:#2A2927;color:#fff;border-color:#2A2927}
+.gchips button.on small{color:#cfcfcc}
