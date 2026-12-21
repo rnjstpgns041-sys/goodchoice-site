@@ -479,7 +479,7 @@ def footer():
       <p>집수리 &amp; 리폼 전문 · 설치부터 철거·복원까지<br>전화·문자 <a class="ftel" href="tel:{TELN}" data-track="call">{TEL}</a> · <a href="{TALK}" target="_blank" rel="noopener">네이버 톡톡</a><br>서울 · 경기 · 인천 출장 시공<br>© 2026 굿초이스 집수리</p>
     </div>
     <div><h2 class="fh">서비스</h2><nav>{svc}</nav></div>
-    <div><h2 class="fh">안내</h2><nav><a href="/cases/">시공사례</a><a href="/process/">진행 방법</a><a href="/area/">출장 지역</a><a href="/contact/">견적 문의</a><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a></nav></div>
+    <div><h2 class="fh">안내</h2><nav><a href="/cases/">시공사례</a><a href="/guide/">집수리 정보</a><a href="/process/">진행 방법</a><a href="/area/">출장 지역</a><a href="/contact/">견적 문의</a><a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그</a></nav></div>
   </div>
   {foot_area_html()}
 </footer>
@@ -1076,6 +1076,9 @@ write('/index.html', head('굿초이스 집수리 | 서울·경기 출장 집수
 # ---------- 지역 × 작업 검색어 페이지 (/k/), tools/kw_published.json 기준
 exec(open(os.path.join(ROOT, 'tools/kw_pages.py'), encoding='utf-8').read())
 
+# ---------- 집수리 정보글·지역 사례 모음 (/guide/), tools/guides/*.json 기준 (tools/GUIDE.md)
+exec(open(os.path.join(ROOT, 'tools/guide_pages.py'), encoding='utf-8').read())
+
 # ---------- 404
 write('/404.html', head('페이지를 찾을 수 없습니다 - 굿초이스 집수리', '요청하신 페이지를 찾을 수 없습니다.', '/404.html').replace('index,follow', 'noindex') + header('') + '<section class="phero"><div class="wrap"><h1>페이지를 찾을 수 없어요</h1><p class="lead">주소가 바뀌었을 수 있어요. 아래에서 찾아보세요.</p><div class="ctas"><a class="btn btn-accent" href="/">홈으로</a><a class="btn btn-ghost" href="/cases/">시공사례</a><a class="btn btn-ghost" href="/service/">서비스</a></div></div></section>' + footer())
 URLS.remove('/404.html')
@@ -1104,6 +1107,9 @@ _llm += ['', '전체 가격표(사장님 제공 기준가, 현장 상태·자재
          '## 시공사례 (지역 · 작업)', '']
 for c in sorted(CASES, key=lambda c: c['date'], reverse=True):
     _llm.append('- [%s](%s/cases/%s/): %s' % (seo_title(c), SITE, c['id'], (c['problem'] or c['sum'])[:120].replace('\n', ' ')))
+_llm += ['', '## 집수리 정보글', '']
+for g in GUIDES:
+    _llm.append('- [%s](%s/guide/%s/): %s' % (g['title'], SITE, g['slug'], g['desc'][:120]))
 _llm += ['', '## 안내 페이지', '', '- [진행 방법과 자주 묻는 질문](%s/process/)' % SITE, '- [견적 문의](%s/contact/)' % SITE, '- [출장 지역](%s/area/)' % SITE, '']
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(_llm))
 today = (datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))).date().isoformat()  # KST
@@ -1134,6 +1140,9 @@ rss = ['<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><tit
 for c in sorted(CASES, key=lambda c: c['date'], reverse=True):
     dt = datetime.datetime.strptime(c['date'], '%Y-%m-%d').replace(hour=9, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
     rss.append('<item><title>%s</title><link>%s/cases/%s/</link><guid>%s/cases/%s/</guid><pubDate>%s</pubDate><description>%s</description></item>' % (E(seo_title(c)), SITE, c['id'], SITE, c['id'], format_datetime(dt), E(c['problem'] or c['sum'])))
+for g in GUIDES[:50]:
+    dt = datetime.datetime.strptime(g['date'], '%Y-%m-%d').replace(hour=8, tzinfo=datetime.timezone(datetime.timedelta(hours=9)))
+    rss.append('<item><title>%s</title><link>%s/guide/%s/</link><guid>%s/guide/%s/</guid><pubDate>%s</pubDate><description>%s</description></item>' % (E(g['title']), SITE, g['slug'], SITE, g['slug'], format_datetime(dt), E(g['desc'])))
 rss.append('</channel></rss>\n')
 open(os.path.join(ROOT, 'rss.xml'), 'w').write(''.join(rss))
 # ---------- webp 변환 + CSS 압축
