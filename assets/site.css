@@ -1723,3 +1723,21 @@ footer .mark svg{color:#1F1E1C!important;stroke:currentColor!important}
 .far nav{display:flex;flex-wrap:wrap;gap:2px 14px}
 footer .far nav a{font-size:12.5px;font-weight:400;line-height:22px;color:rgba(255,255,255,.55)!important;padding:0;white-space:nowrap}
 footer .far nav a:hover{color:#fff!important}
+
+/* ---------- 집수리 정보글 (/guide/) */
+.prose>p{color:var(--ink);font-size:16.5px;line-height:1.85;margin:0 0 14px}
+.prose .plist{margin:6px 0 14px;padding-left:20px;line-height:1.8;font-size:16px}
+.prose .plist li{margin:4px 0}
+.prose .psteps{margin:6px 0 14px;padding-left:22px;line-height:1.8;font-size:16px}
+.prose .psteps li{margin:6px 0;padding-left:4px}
+.gsum{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 24px 18px}
+.gmeta{margin-top:14px;font-size:13px;font-weight:600;opacity:.85}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.gcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.gcard .cat{font-size:12.5px;font-weight:700;color:var(--muted)}
+.gcard h3{font-size:17px;font-weight:800;line-height:1.4;margin:0;letter-spacing:-.03em}
+.gcard p{font-size:14px;color:var(--muted);margin:0;line-height:1.6;flex:1}
+.gcard .go{font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.gcard .go svg{width:14px;height:14px;stroke:currentColor}
+.gcard:hover{border-color:#D6D5D2}
+table.info.gprice th{width:150px}@media(max-width:700px){table.info.gprice tr{flex-direction:column;gap:4px}table.info.gprice th{width:auto}}
