@@ -405,7 +405,7 @@ def head(title, desc, path, img=None, extra=''):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="/favicon.ico?v=3" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<link rel="icon" href="/favicon.ico?v=4" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="alternate" type="application/rss+xml" title="굿초이스 집수리 시공사례" href="/rss.xml">
 {v}<link rel="stylesheet" href="/assets/site.min.css?v={VER}">
 <link rel="preload" href="/assets/fonts/pretendard-gc.woff2?v={VER}" as="font" type="font/woff2" crossorigin>
