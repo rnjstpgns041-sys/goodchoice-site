@@ -312,7 +312,7 @@
 "2026-12-21"
 ],
 "/guide/": [
-"9bc3d3d48e48d541",
+"fabc4e97e807c2ac",
 "2026-12-25"
 ],
 "/guide/academy-store-small-repairs/": [
@@ -330,6 +330,10 @@
 "/guide/balcony-angle-shelf/": [
 "e9d23237cb6318c2",
 "2026-12-24"
+],
+"/guide/balcony-cabinet-door-swollen/": [
+"80bde126e664543f",
+"2026-12-25"
 ],
 "/guide/balcony-condensation-mold-wall/": [
 "9f63899698d0f481",
@@ -349,6 +353,10 @@
 ],
 "/guide/basin-faucet-when-replace/": [
 "2de37441206be930",
+"2026-12-25"
+],
+"/guide/bathroom-ceiling-panel-sag/": [
+"f51300ee35c2f4bd",
 "2026-12-25"
 ],
 "/guide/bathroom-door-bottom-swollen/": [
@@ -380,12 +388,16 @@
 "2026-12-24"
 ],
 "/guide/bathtub-coating-vs-replace/": [
-"7f3743a33a43f83d",
+"0c2638bec28246b4",
 "2026-12-25"
 ],
 "/guide/bathtub-faucet-with-coating/": [
 "c6e7674c8aa041ee",
 "2026-12-23"
+],
+"/guide/bathtub-slow-drain/": [
+"c2486d58af781b1b",
+"2026-12-25"
 ],
 "/guide/boiler-room-washer-shelf/": [
 "46eb18e912759f88",
@@ -404,7 +416,7 @@
 "2026-12-23"
 ],
 "/guide/builtin-fridge-removal/": [
-"806131ca3a22413b",
+"814b42c2a8438e13",
 "2026-12-25"
 ],
 "/guide/builtin-oven-cabinet-fit/": [
@@ -412,7 +424,7 @@
 "2026-12-24"
 ],
 "/guide/bundang-pangyo-home-repair-cases/": [
-"1c4e3303727d6b68",
+"61c81259e606f02e",
 "2026-12-25"
 ],
 "/guide/bundle-small-repairs/": [
@@ -432,7 +444,7 @@
 "2026-12-22"
 ],
 "/guide/closet-sliding-door-stuck/": [
-"956a91cdbea1518e",
+"99cf30261d367f6b",
 "2026-12-25"
 ],
 "/guide/commercial-burner-frame-rivet/": [
@@ -448,7 +460,11 @@
 "2026-12-23"
 ],
 "/guide/countertop-dishwasher-hide-hoses/": [
-"375897b4c65fd65c",
+"8c9112d44fad1d39",
+"2026-12-25"
+],
+"/guide/countertop-wall-silicone-gap/": [
+"d1d8f37620be8100",
 "2026-12-25"
 ],
 "/guide/curtain-rail-holes-after-move/": [
@@ -468,11 +484,11 @@
 "2026-12-24"
 ],
 "/guide/dishwasher-install-checklist/": [
-"e7ae3156477f7cdb",
+"fdc8ee3cf490a841",
 "2026-12-25"
 ],
 "/guide/dishwasher-move-reconnect/": [
-"7fe0cbcd410e2cb0",
+"0eca04763bdc72f1",
 "2026-12-25"
 ],
 "/guide/dishwasher-no-power/": [
@@ -483,9 +499,17 @@
 "037a4286bdc1871f",
 "2026-12-24"
 ],
+"/guide/dishwasher-outlet-location/": [
+"89f18c6946866760",
+"2026-12-25"
+],
 "/guide/dishwasher-removal-baseboard/": [
 "8ccf6db335da3c65",
 "2026-12-23"
+],
+"/guide/dishwasher-removed-countertop-support/": [
+"c41748ab4045639a",
+"2026-12-25"
 ],
 "/guide/dishwasher-removed-empty-space/": [
 "9543ea3a085681f3",
@@ -508,7 +532,7 @@
 "2026-12-22"
 ],
 "/guide/dongtan-home-repair-cases/": [
-"43934252b006aa90",
+"d19226f01d4261d2",
 "2026-12-25"
 ],
 "/guide/door-film-color-change/": [
@@ -528,7 +552,11 @@
 "2026-12-23"
 ],
 "/guide/door-swing-direction-change/": [
-"dddbf908f4b0c5a7",
+"8118090b0fac3eab",
+"2026-12-25"
+],
+"/guide/dryer-door-swing-placement/": [
+"8eb72b2eac64dc17",
 "2026-12-25"
 ],
 "/guide/dryer-drain-hose-direct/": [
@@ -540,7 +568,7 @@
 "2026-12-23"
 ],
 "/guide/dryer-stacking-kit-vs-rack/": [
-"25317dda4cfba692",
+"577989a0aca90da5",
 "2026-12-25"
 ],
 "/guide/dryer-take-down-from-washer/": [
@@ -548,8 +576,8 @@
 "2026-12-22"
 ],
 "/guide/engineered-stone-polish-stain/": [
-"dd956c40f349d042",
-"2026-12-24"
+"9c81f0cfbd7fe829",
+"2026-12-25"
 ],
 "/guide/faucet-under-sink-leak/": [
 "d6738d20410c8830",
@@ -576,7 +604,7 @@
 "2026-12-23"
 ],
 "/guide/gangdong-laundry-bath-cases/": [
-"0ff52b28322ea1fa",
+"9cf36048f51eb7d6",
 "2026-12-25"
 ],
 "/guide/gangnam-home-repair-cases/": [
@@ -584,7 +612,7 @@
 "2026-12-22"
 ],
 "/guide/grab-bar-install-where/": [
-"5cc88bb77576ee14",
+"7f474fd10d99a373",
 "2026-12-25"
 ],
 "/guide/gwacheon-home-repair-cases/": [
@@ -610,6 +638,10 @@
 "/guide/kitchen-drawer-rail-broken/": [
 "ec922cc433770fed",
 "2026-12-24"
+],
+"/guide/kitchen-handles-replace-all/": [
+"a2aab9d56243072f",
+"2026-12-25"
 ],
 "/guide/l-shaped-sink-to-straight/": [
 "88257e20ec8f58ef",
@@ -648,8 +680,8 @@
 "2026-12-22"
 ],
 "/guide/move-out-restoration-checklist/": [
-"2d27a8acb0dbcd12",
-"2026-12-24"
+"ca5765dd979c43e6",
+"2026-12-25"
 ],
 "/guide/move-out-restoration-scope/": [
 "a900d8e7d08691d5",
@@ -660,7 +692,7 @@
 "2026-12-24"
 ],
 "/guide/narrow-laundry-room-delivery/": [
-"70ce42e382afd372",
+"f02de08592288fae",
 "2026-12-25"
 ],
 "/guide/nowon-home-repair-cases/": [
@@ -672,8 +704,12 @@
 "2026-12-23"
 ],
 "/guide/purifier-hole-countertop-fill/": [
-"43c3285b4f94b858",
-"2026-12-24"
+"315416934695946e",
+"2026-12-25"
+],
+"/guide/purifier-removed-valve/": [
+"a23325ec95481d62",
+"2026-12-25"
 ],
 "/guide/rental-no-drill-fixes/": [
 "4cf1943f62e931a7",
@@ -739,6 +775,10 @@
 "0ac82c1f9ebb4f87",
 "2026-12-25"
 ],
+"/guide/sink-pipe-cover-broken/": [
+"63280d9e6f7a881d",
+"2026-12-25"
+],
 "/guide/sink-popup-stuck-down/": [
 "bcd35f8655b45232",
 "2026-12-24"
@@ -763,6 +803,10 @@
 "6282f50e05dcac58",
 "2026-12-23"
 ],
+"/guide/stacked-dryer-wobble-check/": [
+"85373b009f131b50",
+"2026-12-25"
+],
 "/guide/store-entrance-curb-paving/": [
 "172bf55031aff19e",
 "2026-12-24"
@@ -772,7 +816,11 @@
 "2026-12-22"
 ],
 "/guide/swollen-sink-cabinet-door/": [
-"17894b5a6acf75e1",
+"0fc7a568bbc7f636",
+"2026-12-25"
+],
+"/guide/tall-cabinet-door-sag/": [
+"90cde187ea9033e9",
 "2026-12-25"
 ],
 "/guide/tile-grout-crack-repair/": [
@@ -784,12 +832,16 @@
 "2026-12-21"
 ],
 "/guide/tv-bracket-holes-tile/": [
-"769b508f16971633",
-"2026-12-24"
+"70d0ebf275f2e392",
+"2026-12-25"
 ],
 "/guide/upper-cabinet-sagging-fix/": [
 "49478f22063c0795",
 "2026-12-23"
+],
+"/guide/upper-flap-door-sag/": [
+"ae066734c569150e",
+"2026-12-25"
 ],
 "/guide/utility-door-bottom-gap/": [
 "86dbf1759e97a495",
@@ -802,6 +854,10 @@
 "/guide/vanity-cabinet-replace/": [
 "2d5d9c684436cc46",
 "2026-12-24"
+],
+"/guide/vinyl-floor-replace-prep/": [
+"cd86f4dc57c80f13",
+"2026-12-25"
 ],
 "/guide/vinyl-floor-tear-patch/": [
 "a4c0480585e624f0",
@@ -846,6 +902,10 @@
 "/guide/washer-shaking-level/": [
 "f586712628ce6df2",
 "2026-12-21"
+],
+"/guide/washer-to-drum-swap-space/": [
+"48a077e63a0ea7dd",
+"2026-12-25"
 ],
 "/guide/water-purifier-move-prep/": [
 "a244fb6d73547587",
