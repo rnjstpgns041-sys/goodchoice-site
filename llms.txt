@@ -280,3 +280,7 @@
 - [진행 방법과 자주 묻는 질문](https://las8015.com/process/)
 - [견적 문의](https://las8015.com/contact/)
 - [출장 지역](https://las8015.com/area/)
+
+## 전체 글
+
+- [정보글·시공사례 전체 본문(llms-full.txt)](https://las8015.com/llms-full.txt)

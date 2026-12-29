@@ -84,13 +84,13 @@ for g in GUIDES:
     parts.append('<p><a class="link" href="/service/%s/">%s 서비스 자세히 보기 %s</a></p>' % (s['slug'], E(s['name']), ARR))
     ld += '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": g['title'][:110], "description": g['desc'],
         "datePublished": g['date'], "dateModified": g['date'], "image": [SITE + '/' + img],
-        "author": {"@type": "Organization", "name": "굿초이스 집수리", "url": SITE + "/"}, "publisher": {"@type": "Organization", "name": "굿초이스 집수리"},
+        "author": ORG_REF, "publisher": ORG_REF, "inLanguage": "ko-KR", "isPartOf": {"@id": SITE + "/#website"},
         "mainEntityOfPage": SITE + url, "about": s['name']}, ensure_ascii=False)
     lead = g.get('lead') or g['desc']
     body = phero(img, crumb, E(g['title']), E(lead), '<p class="gmeta">%s · %s · 굿초이스 집수리</p>' % (E(g['cat']), E(g['date'])))
     body += ('<section style="padding-top:56px"><div class="wrap detail"><div>%s</div>%s</div></section>' % (''.join(parts), aside('%s 견적 받기' % s['short'], '<a class="btn btn-line" href="/service/%s/">%s 서비스 보기</a>' % (s['slug'], E(s['short'])))))
     desc = g['desc'][:150].rstrip() + ('…' if len(g['desc']) > 150 else '')
-    write(url, head(g.get('seo') or (g['title'] + ' - 굿초이스 집수리'), desc, url, img, ld) + header('guide') + body + footer())
+    write(url, head(g.get('seo') or (g['title'] + ' - 굿초이스 집수리'), desc, url, img, ld, art=(g['date'], g.get('updated') or g['date'])) + header('guide') + body + footer())
 
 # ---------- /guide/ 모음 페이지 (카테고리 칩 + 최신순 목록)
 if GUIDES:

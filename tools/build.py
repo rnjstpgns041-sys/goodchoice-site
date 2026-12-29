@@ -15,6 +15,7 @@ TEL = '010-5809-9275'
 TELN = '01058099275'
 TALK = 'https://talk.naver.com/w5i8w9'
 BLOG = 'https://blog.naver.com/las8015'
+INBLOG = 'https://goodchoice.inblog.io'
 
 # ---- 사장님 계정이 필요한 값 (받으면 여기에 넣고 다시 빌드) ----
 NAVER_SITE_VERIFICATION = '20955a9d6047bec65633ecb6a04f4e3c730c7475'
@@ -374,8 +375,10 @@ SMS_G = '<a class="btn btn-ghost" href="%s" data-sms data-track="sms"><svg><use 
 NAV = [('/service/', '서비스', 'service'), ('/cases/', '시공사례', 'cases'), ('/guide/', '집수리 정보', 'guide'), ('/process/', '진행 방법', 'process'), ('/area/', '출장 지역', 'area'), ('/contact/', '견적 문의', 'contact')]
 
 
-def head(title, desc, path, img=None, extra=''):
+def head(title, desc, path, img=None, extra='', art=None):
     url = SITE + path
+    og = 'article' if art else 'website'
+    if art: extra = '<meta property="article:published_time" content="%sT09:00:00+09:00">\n<meta property="article:modified_time" content="%sT09:00:00+09:00">\n' % (art[0], art[1]) + extra
     img = SITE + '/' + (img or 'photos/c/224425527882/after.jpg')
     v = ''
     if NAVER_SITE_VERIFICATION: v += '<meta name="naver-site-verification" content="%s">\n' % E(NAVER_SITE_VERIFICATION)
@@ -395,7 +398,7 @@ def head(title, desc, path, img=None, extra=''):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og}">
 <meta property="og:site_name" content="굿초이스 집수리">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
@@ -612,12 +615,16 @@ def price_offer(n):
 lb_ld = {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": SITE + "/#business", "name": "굿초이스 집수리", "alternateName": ["굿초이스집수리", "굿초이스"],
          "description": "서울·경기·인천 출장 집수리. 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거와 욕실 복원, 정수기 철거 및 싱크대 상판 복원, 문 방향 변경, 가구 리폼, 주방·욕실 생활 수리. 전화·문자로 사진을 보내면 확인 후 상담합니다.",
          "telephone": "+82-10-5809-9275", "url": SITE + "/", "logo": SITE + "/apple-touch-icon.png", "image": SITE + "/photos/c/224425527882/after.jpg",
-         "priceRange": "기본 설치 15만원부터", "currenciesAccepted": "KRW", "areaServed": AREA_LD, "sameAs": [BLOG, TALK],
+         "priceRange": "기본 설치 15만원부터", "currenciesAccepted": "KRW", "areaServed": AREA_LD, "sameAs": [BLOG, INBLOG, TALK],
          "contactPoint": [{"@type": "ContactPoint", "telephone": "+82-10-5809-9275", "contactType": "customer service", "areaServed": "KR", "availableLanguage": "Korean", "description": "전화 또는 문자(MMS)로 전체 사진 1장 + 문제 부위 사진 1장을 보내면 확인 후 상담"}],
          "knowsAbout": [s['name'] for s in SERVICES],
          "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s['name'], "url": SITE + "/service/%s/" % s['slug']}} for s in SERVICES],
          "hasOfferCatalog": {"@type": "OfferCatalog", "name": "굿초이스 집수리 가격 안내", "itemListElement": [price_offer(n) for _, rows in PRICES for n, d, v in rows]}}
 LB_LD = '<script type="application/ld+json">%s</script>\n' % json.dumps(lb_ld, ensure_ascii=False)
+# 글(시공사례·정보글)의 작성자/발행처 = 위 업체(@id 로 연결) → 구글·AI 가 같은 업체의 글로 묶어 봄
+ORG_REF = {"@type": "Organization", "@id": SITE + "/#business", "name": "굿초이스 집수리", "url": SITE + "/", "logo": {"@type": "ImageObject", "url": SITE + "/apple-touch-icon.png"}}
+# 사이트 이름(구글 검색 결과 위쪽에 보이는 이름) 지정
+WS_LD = '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "굿초이스 집수리", "alternateName": ["굿초이스집수리", "굿초이스"], "url": SITE + "/", "inLanguage": "ko-KR", "publisher": {"@id": SITE + "/#business"}}, ensure_ascii=False)
 
 def svc_price_txt(s):
     rows = [(n,) + _PR[n] for n in SVC_PRICE.get(s['slug'], []) if n in _PR]
@@ -723,8 +730,9 @@ for i, c in enumerate(CASES):
     t = seo_title(c)
     crumb, ld = crumbs([('시공사례', '/cases/'), (t, None)])
     ld += '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": t[:110], "datePublished": c['date'], "dateModified": c['date'],
-        "image": [SITE + '/photos/c/%s/after.jpg' % c['id']], "author": {"@type": "Organization", "name": "굿초이스 집수리", "url": SITE + "/"},
-        "publisher": {"@type": "Organization", "name": "굿초이스 집수리"}, "mainEntityOfPage": SITE + '/cases/%s/' % c['id'], "about": SBY[c['svc']]['name'], "contentLocation": {"@type": "Place", "name": c['visited']}}, ensure_ascii=False)
+        "description": (c['problem'] or c['sum'])[:150], "inLanguage": "ko-KR",
+        "image": [SITE + '/photos/c/%s/after.jpg' % c['id'], SITE + '/photos/c/%s/before.jpg' % c['id']], "author": ORG_REF,
+        "publisher": ORG_REF, "isPartOf": {"@id": SITE + "/#website"}, "mainEntityOfPage": SITE + '/cases/%s/' % c['id'], "about": SBY[c['svc']]['name'], "contentLocation": {"@type": "Place", "name": c['visited']}}, ensure_ascii=False)
     body = phero('photos/c/%s/after.jpg' % c['id'], crumb, E(t), E(c['sum']))
     info = (f'<table class="info"><tr><th>시공 지역</th><td>{E(c["visited"])}</td></tr><tr><th>작업명</th><td>{E(c["title"])}</td></tr>'
             f'<tr><th>분야</th><td><a href="/service/{s["slug"]}/">{E(s["name"])}</a></td></tr>' + (f'<tr><th>자재·부품</th><td>{E(", ".join(mats(c["id"])))}</td></tr>' if mats(c['id']) else '') + f'<tr><th>작업일</th><td>{E(c["date"])}</td></tr></table>')
@@ -763,7 +771,7 @@ for i, c in enumerate(CASES):
     body += '<section style="padding-top:56px"><div class="wrap detail"><div>' + compare(c) + ''.join(parts) + '</div>' + aside('비슷한 작업 견적 받기', '<a class="btn btn-line" href="/service/%s/">%s 서비스 보기</a>%s' % (s['slug'], E(s['short']), rlink)) + '</div></section>'
     desc = '%s %s 현장. %s' % (place(c), c['title'], c['problem'] or c['sum'])
     desc = desc[:150].rstrip() + ('…' if len(desc) > 150 else '')
-    write('/cases/%s/' % c['id'], head(t + ' | 시공사례 - 굿초이스 집수리', desc, '/cases/%s/' % c['id'], 'photos/c/%s/after.jpg' % c['id'], ld) + header('cases') + body + footer())
+    write('/cases/%s/' % c['id'], head(t + ' | 시공사례 - 굿초이스 집수리', desc, '/cases/%s/' % c['id'], 'photos/c/%s/after.jpg' % c['id'], ld, art=(c['date'], c['date'])) + header('cases') + body + footer())
 
 # ---------- 작업 가능 지역 전체 (서울 25 · 경기 31 · 인천 10), 실제 사례 있는 곳 강조
 def area_full_html():
@@ -1071,7 +1079,7 @@ hero = f'''<section class="hx">
 </section>
 ''' + hba_html() + reviews_html() + price_html() + owner_html()
 extra = LB_LD
-write('/index.html', head('굿초이스 집수리 | 서울·경기 출장 집수리, 식기세척기 설치, 건조기 직렬설치, 샤워부스 철거, 원상복구', '굿초이스 집수리: 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거, 정수기 철거와 싱크대 상판 복원, 문 방향 변경, 가구 리폼. 서울·경기·인천 출장, 사진으로 먼저 상담합니다. 010-5809-9275', '/', extra=LB_LD) + header('') + hero + home + footer())
+write('/index.html', head('굿초이스 집수리 | 서울·경기 출장 집수리, 식기세척기 설치, 건조기 직렬설치, 샤워부스 철거, 원상복구', '굿초이스 집수리: 빌트인 식기세척기 설치·철거, 건조기 직렬 설치, 샤워부스 철거, 정수기 철거와 싱크대 상판 복원, 문 방향 변경, 가구 리폼. 서울·경기·인천 출장, 사진으로 먼저 상담합니다. 010-5809-9275', '/', extra=WS_LD + LB_LD) + header('') + hero + home + footer())
 
 # ---------- 지역 × 작업 검색어 페이지 (/k/), tools/kw_published.json 기준
 exec(open(os.path.join(ROOT, 'tools/kw_pages.py'), encoding='utf-8').read())
@@ -1111,7 +1119,22 @@ _llm += ['', '## 집수리 정보글', '']
 for g in GUIDES:
     _llm.append('- [%s](%s/guide/%s/): %s' % (g['title'], SITE, g['slug'], g['desc'][:120]))
 _llm += ['', '## 안내 페이지', '', '- [진행 방법과 자주 묻는 질문](%s/process/)' % SITE, '- [견적 문의](%s/contact/)' % SITE, '- [출장 지역](%s/area/)' % SITE, '']
-open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(_llm))
+open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(_llm + ['## 전체 글', '', '- [정보글·시공사례 전체 본문(llms-full.txt)](%s/llms-full.txt)' % SITE, '']))
+# llms-full.txt: 생성형 AI(ChatGPT·Claude·Perplexity 등)가 한 번에 읽을 수 있게 정보글 본문 전체 + 시공사례 요약
+_full = ['# 굿초이스 집수리 — 정보글·시공사례 전체', '', '> ' + _llm[2].lstrip('> '), '', '상담: 전화·문자 %s · 홈페이지 %s/' % (TEL, SITE), '']
+for g in GUIDES:
+    _full += ['', '## %s' % g['title'], '', '주소: %s/guide/%s/ · 작성: %s · 분야: %s' % (SITE, g['slug'], g['date'], SBY[g['svc']]['name']), '']
+    _full += ['- ' + x for x in g.get('summary', [])]
+    for sec in g.get('sections', []):
+        _full += ['', '### ' + sec['h']]
+        if sec.get('table'): _full += [' | '.join(r) for r in sec['table']]
+        _full += list(sec.get('p', [])) + ['- ' + x for x in sec.get('li', [])] + ['%d. %s' % (i + 1, x) for i, x in enumerate(sec.get('ol', []))] + list(sec.get('after', []))
+    if g.get('prices'): _full += ['', '기준 가격: ' + '; '.join('%s %s' % (n, _PR[n][1]) for n in g['prices'])]
+    if g.get('faq'): _full += ['', '### 자주 묻는 질문'] + ['- Q. %s A. %s' % (q, a) for q, a in g['faq']]
+_full += ['', '', '# 시공사례', '']
+for c in sorted(CASES, key=lambda c: c['date'], reverse=True):
+    _full += ['## %s' % seo_title(c), '', '주소: %s/cases/%s/ · 작업일: %s · 지역: %s · 분야: %s' % (SITE, c['id'], c['date'], c['visited'], SBY[c['svc']]['name']), '', (c['problem'] or '').strip(), (c['sum'] or '').strip(), '']
+open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8').write(re.sub(r'\n{3,}', '\n\n', '\n'.join(_full)) + '\n')
 today = (datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))).date().isoformat()  # KST
 # lastmod = 페이지 내용이 실제로 바뀐 날만 갱신 (tools/lastmod.json 에 내용 해시 보관).
 # 구글은 이 lastmod 로 다시 수집할 페이지를 고르고, .github/workflows/indexnow.yml 은
@@ -1120,7 +1143,7 @@ import hashlib
 _LMF = os.path.join(ROOT, 'tools/lastmod.json')
 _lm = json.load(open(_LMF)) if os.path.exists(_LMF) else {}
 _lm_new = {}
-sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
 for u in URLS:
     if u.startswith('/k/'): continue  # 검색어 페이지(/k/)는 noindex — 사이트맵에서 제외
     fp = os.path.join(ROOT, u.lstrip('/'), 'index.html')
@@ -1131,7 +1154,13 @@ for u in URLS:
     elif not old and m: lm = CBY[m.group(1)]['date']
     else: lm = today
     _lm_new[u] = [h, lm]
-    sm += '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' % (SITE, u, lm)
+    # 구글 이미지 검색용: 그 페이지의 대표 사진(전·후)
+    if m: ims = ['photos/c/%s/after.jpg' % m.group(1), 'photos/c/%s/before.jpg' % m.group(1)]
+    else:
+        _og = re.search(r'property="og:image" content="%s/([^"]+)"' % re.escape(SITE), open(fp, encoding='utf-8').read())
+        ims = [_og.group(1)] if _og else []
+    ims = [x for x in ims if os.path.exists(os.path.join(ROOT, x))]
+    sm += '  <url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>\n' % (SITE, u, lm, ''.join('<image:image><image:loc>%s/%s</image:loc></image:image>' % (SITE, x) for x in ims))
 json.dump(_lm_new, open(_LMF, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
 sm += '</urlset>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm)
